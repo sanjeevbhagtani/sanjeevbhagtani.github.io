@@ -95,6 +95,13 @@
         padding: 10px 12px; border-radius: 9px; min-height: 44px; display: inline-flex; align-items: center;
       }
       .nav a.link:hover { color: var(--ink); background: var(--surface-2); }
+      .menu-btn {
+        display: none; margin-left: auto; flex: none;
+        width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink); cursor: pointer;
+        align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+      }
+      .menu-btn span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: currentColor; }
 
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -259,8 +266,18 @@
         .steps { grid-template-columns: 1fr 1fr; }
         .split { grid-template-columns: 1fr; }
         .hero { padding-top: 34px; }
-        .nav a.link { padding: 10px 8px; font-size: .95rem; }
-        .brand-text strong { font-size: .98rem; }
+        .topbar-in { position: relative; }
+        .brand { min-width: 0; }
+        .brand-text strong { font-size: .92rem; line-height: 1.2; }
+        .menu-btn { display: inline-flex; }
+        .nav {
+          display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+          margin-left: 0; flex-direction: column; align-items: stretch; gap: 2px;
+          background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+          padding: 8px; box-shadow: 0 16px 36px rgba(0,0,0,.18);
+        }
+        .nav.open { display: flex; }
+        .nav a.link { padding: 12px; font-size: 1rem; }
       }
       @media (max-width: 480px) {
         .steps { grid-template-columns: 1fr; }
@@ -275,7 +292,10 @@
           <span class="brand-mark">S</span>
           <span class="brand-text"><strong>Sanjeev Bhagtani Website Service</strong></span>
         </a>
-        <nav class="nav">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
           <a class="link" href="#services">Services</a>
           <a class="link" href="#packages">Packages</a>
           <a class="link" href="#order">Order</a>
@@ -681,6 +701,25 @@
             if (pkg === "Basic Website") typeSel.value = "Business Website";
             document.getElementById("order").scrollIntoView({ behavior: "smooth" });
             document.getElementById("fName").focus({ preventScroll: true });
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var menuBtn = document.getElementById("menuBtn");
+        var siteNav = document.getElementById("siteNav");
+        if (!menuBtn || !siteNav) return;
+        menuBtn.addEventListener("click", function () {
+          var isOpen = siteNav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        });
+        siteNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            siteNav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
           });
         });
       })();
