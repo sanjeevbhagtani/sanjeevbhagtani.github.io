@@ -260,6 +260,64 @@
       .wa-float svg { width: 30px; height: 30px; color: #fff; }
       .wa-float:hover { background: var(--wa-dark); }
 
+      .assistant-btn {
+        position: fixed; left: 18px; bottom: 18px; z-index: 61;
+        min-height: 54px; padding: 0 18px; border: 0; border-radius: 999px;
+        background: var(--accent); color: #fff; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: inherit; font-size: .98rem; font-weight: 800;
+        box-shadow: 0 10px 26px rgba(0,0,0,.28);
+      }
+      .assistant-btn:hover { background: var(--accent-dark); }
+      .assistant-btn .assistant-dot {
+        width: 28px; height: 28px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; background: rgba(255,255,255,.2);
+        font-family: "Sora", sans-serif; font-size: .95rem;
+      }
+      .assistant-panel {
+        position: fixed; left: 18px; bottom: 84px; z-index: 61;
+        width: min(360px, calc(100vw - 36px));
+        max-height: min(560px, calc(100dvh - 110px));
+        display: none; flex-direction: column; overflow: hidden;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 22px 50px rgba(0,0,0,.30);
+      }
+      .assistant-panel.open { display: flex; }
+      .assistant-head { background: var(--accent-dark); color: #fff; padding: 14px 16px; }
+      .assistant-head strong { display: block; font-family: "Sora", sans-serif; font-size: 1.05rem; line-height: 1.25; }
+      .assistant-head span { display: block; margin-top: 2px; font-size: .88rem; opacity: .9; }
+      .assistant-messages {
+        padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+        min-height: 180px;
+      }
+      .assistant-msg {
+        max-width: 88%; padding: 10px 12px; border-radius: 14px;
+        font-size: .95rem; line-height: 1.45; white-space: pre-wrap;
+      }
+      .assistant-msg.bot { align-self: flex-start; background: var(--surface-2); }
+      .assistant-msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+      .assistant-quick { padding: 0 12px 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .assistant-quick button {
+        min-height: 38px; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font-family: inherit; font-size: .88rem; font-weight: 700;
+      }
+      .assistant-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+      .assistant-form input {
+        flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+        font-family: inherit; font-size: .95rem;
+      }
+      .assistant-form button {
+        padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+        background: var(--accent); color: #fff; font-family: inherit; font-weight: 800;
+      }
+      @media (max-width: 480px) {
+        .assistant-btn { left: 12px; bottom: 12px; padding: 0 14px; }
+        .assistant-panel { left: 12px; bottom: 76px; width: calc(100vw - 24px); }
+      }
+
       @media (max-width: 860px) {
         .hero-grid, .order-grid { grid-template-columns: 1fr; }
         .cards, .pkg-grid { grid-template-columns: 1fr; }
@@ -614,6 +672,31 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.8-2.9 1.1-3.3c.3-.4.7-.5.9-.5h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .7l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
     </a>
 
+    <button class="assistant-btn" id="assistantBtn" type="button" aria-expanded="false" aria-controls="assistantPanel">
+      <span class="assistant-dot" aria-hidden="true">S</span>
+      <span>Sanjeev Assistant</span>
+    </button>
+
+    <section class="assistant-panel" id="assistantPanel" aria-label="Sanjeev Assistant">
+      <div class="assistant-head">
+        <strong>Sanjeev Assistant</strong>
+        <span>Ask about services, prices and orders</span>
+      </div>
+      <div class="assistant-messages" id="assistantMessages" aria-live="polite">
+        <div class="assistant-msg bot">Hello! I am Sanjeev Assistant. How can I help you today?</div>
+      </div>
+      <div class="assistant-quick">
+        <button type="button" data-question="What services do you offer?">Services</button>
+        <button type="button" data-question="What is the price?">Price</button>
+        <button type="button" data-question="How can I order?">How to order</button>
+        <button type="button" data-question="What is your contact number?">Contact</button>
+      </div>
+      <form class="assistant-form" id="assistantForm">
+        <input id="assistantInput" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Type your question" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
     <script>
       (function () {
         var WA_NUMBER = "923123014921";
@@ -721,6 +804,73 @@
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Open menu");
           });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var assistantBtn = document.getElementById("assistantBtn");
+        var assistantPanel = document.getElementById("assistantPanel");
+        var assistantForm = document.getElementById("assistantForm");
+        var assistantInput = document.getElementById("assistantInput");
+        var assistantMessages = document.getElementById("assistantMessages");
+        if (!assistantBtn || !assistantPanel || !assistantForm || !assistantInput || !assistantMessages) return;
+
+        function addMessage(text, type) {
+          var message = document.createElement("div");
+          message.className = "assistant-msg " + type;
+          message.textContent = text;
+          assistantMessages.appendChild(message);
+          assistantMessages.scrollTop = assistantMessages.scrollHeight;
+        }
+
+        function answerFor(question) {
+          var q = question.toLowerCase();
+          if (q.indexOf("price") !== -1 || q.indexOf("cost") !== -1 || q.indexOf("rate") !== -1 || q.indexOf("discount") !== -1 || q.indexOf("package") !== -1) {
+            return "Right now every package has a 20% discount. The final price depends on the website type and features. Please share your business details on WhatsApp at 0312 3014921 for the exact discounted price.";
+          }
+          if (q.indexOf("order") !== -1 || q.indexOf("book") !== -1 || q.indexOf("start") !== -1) {
+            return "You can fill in the order form on this website, or send your name, business name and website type on WhatsApp at 0312 3014921.";
+          }
+          if (q.indexOf("contact") !== -1 || q.indexOf("whatsapp") !== -1 || q.indexOf("phone") !== -1 || q.indexOf("call") !== -1 || q.indexOf("number") !== -1) {
+            return "You can call or WhatsApp Sanjeev Bhagtani at 0312 3014921.";
+          }
+          if (q.indexOf("service") !== -1 || q.indexOf("website") !== -1 || q.indexOf("shop") !== -1 || q.indexOf("boutique") !== -1 || q.indexOf("school") !== -1 || q.indexOf("portfolio") !== -1 || q.indexOf("store") !== -1) {
+            return "We build websites for shops, boutiques, businesses, schools, online stores and personal portfolios. Every website is mobile friendly and can include a WhatsApp order system.";
+          }
+          if (q.indexOf("time") !== -1 || q.indexOf("days") !== -1 || q.indexOf("long") !== -1 || q.indexOf("delivery") !== -1) {
+            return "The time depends on the website type and content. Please confirm the delivery time on WhatsApp at 0312 3014921 before ordering.";
+          }
+          if (q.indexOf("hello") !== -1 || q.indexOf("hi") !== -1 || q.indexOf("assalam") !== -1) {
+            return "Hello! Ask me about our services, prices, contact number or how to order a website.";
+          }
+          return "I can help with services, prices, contact details and ordering. For anything else, please WhatsApp us at 0312 3014921.";
+        }
+
+        function ask(question) {
+          var cleanQuestion = question.trim();
+          if (!cleanQuestion) return;
+          addMessage(cleanQuestion, "user");
+          addMessage(answerFor(cleanQuestion), "bot");
+        }
+
+        assistantBtn.addEventListener("click", function () {
+          var isOpen = assistantPanel.classList.toggle("open");
+          assistantBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen) assistantInput.focus();
+        });
+
+        assistantPanel.querySelectorAll("[data-question]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            ask(button.getAttribute("data-question"));
+          });
+        });
+
+        assistantForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          ask(assistantInput.value);
+          assistantInput.value = "";
+          assistantInput.focus();
         });
       })();
     </script>
