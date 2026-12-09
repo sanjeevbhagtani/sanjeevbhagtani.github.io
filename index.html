@@ -577,6 +577,14 @@
         .nav{background:#fff;border-color:#e2e8f0;box-shadow:0 22px 45px rgba(0,0,0,.22)}
         .nav a.link{color:#07182b;border-radius:12px}
       }
+
+      .preview-window{background:linear-gradient(145deg,#ffffff,#ecfeff);color:#07182b;border:1px solid rgba(103,232,249,.45);border-radius:28px;box-shadow:0 35px 80px rgba(0,0,0,.42);overflow:hidden;transform:rotate(-1.4deg)}
+      .preview-head{display:flex;gap:8px;align-items:center;padding:16px 20px;background:#07182b}
+      .preview-head i{width:11px;height:11px;border-radius:50%;background:#f87171}.preview-head i:nth-child(2){background:#fbbf24}.preview-head i:nth-child(3){background:#34d399}
+      .preview-body{padding:42px 36px}.preview-body small{color:#0891b2;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+      .preview-body h3{font-size:2.35rem;line-height:1.05;letter-spacing:-.04em;margin:12px 0}
+      .preview-body p{color:#526173;margin:0 0 24px}.preview-btn{display:inline-block;background:#16a34a;color:#fff;font-weight:900;padding:13px 20px;border-radius:999px}
+      .preview-checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#0f766e;font-weight:800}
     </style>
   </head>
   <body>
@@ -638,15 +646,14 @@
             <span class="float-badge badge-off">20% OFF</span>
             <span class="float-badge badge-wa">WhatsApp Orders</span>
             <span class="float-badge badge-mobile">Mobile Friendly</span>
-            <div class="code-window">
-              <div class="code-head"><i></i><i></i><i></i><span>webora.html</span><span class="code-live">● live</span></div>
-              <div class="code-body">
-                <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="txt">"business"</span><span class="tag">&gt;</span><br>
-                &nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="txt">Your Shop Online</span><span class="tag">&lt;/h1&gt;</span><br>
-                &nbsp;&nbsp;<span class="tag">&lt;p&gt;</span><span class="txt">Products · Prices · Photos</span><span class="tag">&lt;/p&gt;</span><br>
-                &nbsp;&nbsp;<span class="tag">&lt;button&gt;</span><span class="txt">Order on WhatsApp</span><span class="tag">&lt;/button&gt;</span><br>
-                <span class="tag">&lt;/section&gt;</span><br>
-                <span class="ok">✓ Mobile ready&nbsp;&nbsp;✓ Google ready</span>
+            <div class="preview-window">
+              <div class="preview-head"><i></i><i></i><i></i></div>
+              <div class="preview-body">
+                <small>Business Website</small>
+                <h3>Your Shop Online</h3>
+                <p>Products · Prices · Photos</p>
+                <span class="preview-btn">Order on WhatsApp</span>
+                <div class="preview-checks"><span>✓ Mobile ready</span><span>✓ Google ready</span></div>
               </div>
             </div>
           </div>
