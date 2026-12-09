@@ -634,6 +634,16 @@
 
       .order-grid{grid-template-columns:1.15fr .85fr;gap:28px}
       @media(max-width:860px){.order-grid{grid-template-columns:1fr}}
+
+      /* Equal cards */
+      .cards{align-items:stretch}
+      .card,.card:first-child,.card:nth-child(4),.card:nth-child(5){grid-column:auto;background:#f6f8f3;color:#07130d;min-height:260px;height:100%}
+      .card:first-child p{color:#526157}.card:first-child .card-link{color:#4d7c0f}.card:first-child:before{color:#65a30d}
+      .pkg-grid{align-items:stretch}
+      .pkg .btn{background:#07130d;color:#fff;border-color:#07130d}
+      .pkg,.pkg.pop{background:#fff;color:#07130d;border-color:#dce8d8;height:100%;min-height:440px}
+      .pkg.pop .for{color:#526157}.pkg.pop li svg{color:#65a30d}
+      details{height:100%}
     </style>
   </head>
   <body>
