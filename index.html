@@ -561,6 +561,22 @@
 
       section[id]{scroll-margin-top:118px}
       .badge-wa{bottom:92px}
+
+      /* ---------- Webelix header change v4 ---------- */
+      .topbar{padding:0;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #e2e8f0;box-shadow:0 10px 35px rgba(0,0,0,.18)}
+      .topbar-in{background:transparent;border:0;border-radius:0;box-shadow:none;padding:13px 0}
+      .brand{color:#07182b}.brand-mark{width:52px;height:52px;border-radius:16px}
+      .brand-text strong{font-size:1.18rem;letter-spacing:.02em}.brand-text small{color:#0891b2}
+      .nav{gap:2px}.nav a.link{color:#334155;border-radius:999px;padding:10px 13px}
+      .nav a.link:hover{background:#ecfeff;color:#075985}
+      .header-cta{background:#16a34a;color:#fff!important;border-radius:999px;padding:12px 19px;box-shadow:0 12px 28px rgba(22,163,74,.28)}
+      .header-cta:hover{background:#15803d}
+      .menu-btn{background:#f1f5f9;border-color:#e2e8f0;color:#07182b;border-radius:13px}
+      @media(max-width:860px){
+        .topbar-in{padding:12px 0}.brand-mark{width:46px;height:46px}
+        .nav{background:#fff;border-color:#e2e8f0;box-shadow:0 22px 45px rgba(0,0,0,.22)}
+        .nav a.link{color:#07182b;border-radius:12px}
+      }
     </style>
   </head>
   <body>
@@ -583,7 +599,7 @@
           <a class="link" href="#order">Order</a>
           <a class="link" href="#faq">FAQ</a>
         </nav>
-        <a class="header-cta" href="#order">Start a Project →</a>
+        <a class="header-cta" href="#order">WhatsApp Us →</a>
       </div>
     </header>
 
