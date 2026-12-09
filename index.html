@@ -454,6 +454,68 @@
         footer .footer-grid{grid-template-columns:1fr 1fr}
       }
       @media(max-width:480px){footer .footer-grid{grid-template-columns:1fr}.stats-panel{grid-template-columns:1fr 1fr;padding:26px}.about-copy{padding:26px}}
+
+      /* ---------- Webelix full redesign v2 ---------- */
+      :root{--bg:#f7f3ea;--surface:#fffdf8;--surface-2:#efe7d8;--ink:#081827;--ink-soft:#5b6875;--line:#e3d9c8;--accent:#0891b2;--accent-dark:#075985;--accent-soft:#dff7fb;--cream:#f7f3ea;--navy:#07182b;--cyan:#22d3ee;--shadow:0 24px 60px rgba(8,24,39,.15)}
+      body{background:radial-gradient(circle at 92% 0,rgba(34,211,238,.18),transparent 34%),var(--cream)}
+      .wrap{max-width:1220px}
+      .topbar{padding:16px 0 0}
+      .topbar-in{background:rgba(255,253,248,.92);border:1px solid rgba(8,24,39,.10);box-shadow:0 18px 45px rgba(8,24,39,.12);backdrop-filter:blur(16px)}
+      .brand{color:var(--ink)} .brand-text small{color:#0891b2}
+      .nav a.link{color:#425466}.nav a.link:hover{background:#eef6f8;color:var(--ink)}
+      .header-cta{background:var(--navy);color:#fff!important}.header-cta:hover{background:#0b2742}
+      .menu-btn{background:#fff;border-color:var(--line);color:var(--ink)}
+      .offer-bar{margin-top:16px;background:var(--navy)}
+      .hero{background:radial-gradient(circle at 88% 18%,rgba(34,211,238,.30),transparent 36%),radial-gradient(circle at 8% 95%,rgba(245,197,66,.24),transparent 34%),linear-gradient(145deg,#fffaf0,#f7f3ea 58%,#e8f7f9);color:var(--ink);padding:86px 0 92px}
+      .hero:before{background-image:radial-gradient(rgba(8,145,178,.18) 1px,transparent 1px)}
+      .hero-tag{background:#fff;color:#075985;border-color:#bae6fd;box-shadow:0 10px 28px rgba(8,24,39,.08)}
+      .hero h1{max-width:10.5ch;color:var(--ink)}
+      .hero h1 .hl{color:#0891b2}
+      .hero p.lead{color:#526173}.hero p.lead strong{color:var(--ink)}
+      .hero-points span{color:#425466}.hero-points svg{color:#0891b2}
+      .hero .btn-ghost{color:var(--ink);background:#fff;border-color:#d8cfbd}
+      .code-window{transform:rotate(-1.4deg);border-radius:28px}
+      .capability{background:var(--navy);padding:28px 0;margin:0}
+      .capability p{color:#67e8f9}
+      .cap-pills span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#e2e8f0}
+      section.block{padding:84px 0}
+      #services{background:#fffdf8}
+      .sec-head h2{max-width:13ch}
+      .cards{gap:20px}
+      .card{background:#f7f3ea;border-color:#e7ddcb;border-radius:28px;padding:34px 30px;min-height:250px}
+      .card:first-child{grid-column:span 2;background:linear-gradient(135deg,#07182b,#0b3556);color:#fff}
+      .card:first-child p{color:#cbd5e1}.card:first-child .card-link{color:#67e8f9}.card:first-child:before{color:#67e8f9}
+      .card:nth-child(4){background:#dff7fb}.card:nth-child(5){background:#fff3df}
+      #work{background:#f7f3ea}
+      .photo-card{min-height:380px;border-radius:30px}
+      #process{background:radial-gradient(circle at 92% 0,rgba(34,211,238,.28),transparent 38%),var(--navy);color:#fff}
+      #process .sec-head p{color:#cbd5e1}
+      .step{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff;border-radius:26px}
+      .step p{color:#cbd5e1}.step .num{color:#fff;border-color:var(--cyan);background:rgba(34,211,238,.12)}
+      #about{background:#fffdf8}
+      .about-copy{background:#f7f3ea;border-radius:30px}
+      .stats-panel{border-radius:30px}
+      #packages{background:#f7f3ea}
+      .pkg{background:#fffdf8;border-radius:28px}
+      .pkg.pop{background:var(--navy);color:#fff;border-color:var(--navy)}
+      .pkg.pop .for{color:#cbd5e1}.pkg.pop li svg{color:#67e8f9}
+      #order{background:#fffdf8}
+      .contact-box{border-radius:30px} form.order{border-radius:30px}
+      .cta-banner{margin:0 0 70px;background:linear-gradient(120deg,#0891b2,#14b8a6);color:#fff;border-radius:32px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:var(--shadow)}
+      .cta-banner h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.035em;max-width:14ch}
+      .cta-banner p{color:#ecfeff;margin:10px 0 0}
+      .cta-banner .btn{background:#fff;color:#075985;white-space:nowrap}
+      #faq{background:#f7f3ea}
+      .faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      details{background:#fffdf8;margin:0;border-radius:22px}
+      footer{border-radius:38px 38px 0 0}
+      @media(max-width:860px){
+        .topbar-in{background:rgba(255,253,248,.96)}
+        .nav{background:#fffdf8;border-color:var(--line)} .nav a.link{color:var(--ink)}
+        .hero{padding:56px 0 68px}.card:first-child{grid-column:auto}
+        .cta-banner{flex-direction:column;align-items:flex-start;padding:32px 26px}
+        .faq{grid-template-columns:1fr}
+      }
     </style>
   </head>
   <body>
@@ -469,6 +531,8 @@
         </button>
         <nav class="nav" id="siteNav">
           <a class="link" href="#services">Services</a>
+          <a class="link" href="#work">Work</a>
+          <a class="link" href="#process">Process</a>
           <a class="link" href="#packages">Packages</a>
           <a class="link" href="#about">About</a>
           <a class="link" href="#order">Order</a>
@@ -493,8 +557,8 @@
         <div class="wrap hero-grid">
           <div>
             <span class="hero-tag">Web Development Agency in Umerkot · Orders on WhatsApp</span>
-            <h1>Websites that bring <span class="hl">customers</span></h1>
-            <p class="lead"><strong>Webelix Website Service</strong> builds fast, mobile-friendly websites and online stores for shops, boutiques, schools and businesses in Umerkot — made to turn visitors into WhatsApp orders. <strong>Right now, every package includes a 20% discount.</strong></p>
+            <h1>Your business, <span class="hl">beautifully online</span></h1>
+            <p class="lead"><strong>Webelix Website Service</strong> designs fast, mobile-friendly websites and online stores for shops, boutiques, schools and businesses in Umerkot — built to turn visitors into WhatsApp orders. <strong>Every package currently includes a 20% discount.</strong></p>
             <div class="hero-cta">
               <a class="btn btn-wa" href="https://wa.me/923123014921?text=Hello!%20I%20want%20a%20website%20for%20my%20business%20with%2020%25%20discount%20offer." target="_blank" rel="noopener">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 28l6.9-1.8c1.5.8 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3z"/><path fill="#1eb85a" d="M16 25.6c-1.7 0-3.3-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C6.6 10.2 10.8 6 16 6s9.4 4.2 9.4 9.9-4.2 9.7-9.4 9.7z"/><path fill="#fff" d="M13.2 10.8c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c.7 1.3 1.6 2.2 2.9 2.9l.5-.5c.2-.2.4-.2.6-.1l2 .9c.5.2.5.4.4.7-.2.8-1 1.5-1.8 1.6-.5.1-1.1.2-3.1-.7-2.6-1.1-4.3-3.7-4.4-3.9-.2-.2-1.1-1.4-1.1-2.7 0-.7.3-1.3.5-1.9z"/></svg>
@@ -542,8 +606,8 @@
       <section class="block" id="services" style="padding-top: 26px;">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Websites we build</h2>
-            <p>Choose the website your business needs today — every design is mobile friendly and connected to WhatsApp.</p>
+            <h2>Everything your business needs online</h2>
+            <p>From a simple business website to a complete online store, choose what fits your business today.</p>
           </div>
           <div class="cards">
             <div class="card">
@@ -586,11 +650,11 @@
         </div>
       </section>
 
-      <!-- PHOTO SPLIT -->
-      <section class="block" style="padding-top: 6px;">
+      <!-- WORK -->
+      <section class="block" id="work">
         <div class="wrap">
           <div class="sec-head">
-            <h2>An online identity for every shop</h2>
+            <h2>Made for local shops and boutiques</h2>
             <p>Small shop or boutique — a website grows your customers, because people search on Google and mobile first.</p>
           </div>
           <div class="split">
@@ -616,7 +680,7 @@
       <section class="block" id="process">
         <div class="wrap">
           <div class="sec-head">
-            <h2>How to order — 4 easy steps</h2>
+            <h2>From first message to live website</h2>
           </div>
           <div class="steps">
             <div class="step">
@@ -674,7 +738,7 @@
       <section class="block" id="packages" style="padding-top: 6px;">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Packages — now with 20% discount</h2>
+            <h2>Simple packages, serious value</h2>
             <p>Choose the package that fits your needs. Every package is currently available with a <strong>20% discount</strong>. The price of every package depends on the type of website and the amount of work — the exact rate, with the 20% discount applied, is confirmed on WhatsApp.</p>
           </div>
           <div class="pkg-grid">
@@ -724,7 +788,7 @@
       <section class="block" id="order" style="padding-top: 6px;">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Order your website — get 20% off</h2>
+            <h2>Let’s build your website</h2>
             <p>Fill in the form — your order goes straight to our WhatsApp with the 20% discount offer mentioned. Or simply call or message directly.</p>
           </div>
           <div class="order-grid">
@@ -796,11 +860,21 @@
         </div>
       </section>
 
+      <div class="wrap">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to grow your business online?</h2>
+            <p>Start today and get 20% discount on every website package.</p>
+          </div>
+          <a class="btn" href="https://wa.me/923123014921?text=Hello!%20I%20want%20a%20website%20for%20my%20business%20with%2020%25%20discount%20offer." target="_blank" rel="noopener">Start on WhatsApp →</a>
+        </div>
+      </div>
+
       <!-- FAQ -->
       <section class="block" id="faq" style="padding-top: 6px;">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Frequently asked questions</h2>
+            <h2>Questions, answered clearly</h2>
           </div>
           <div class="faq">
             <details>
