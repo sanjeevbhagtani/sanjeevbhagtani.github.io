@@ -874,6 +874,23 @@
       .assistant-quick button{background:#111;color:#facc15;border:1px solid rgba(212,175,55,.45)}
       .assistant-form input{background:#050505;color:#fff;border:1px solid rgba(212,175,55,.5)}
       @media(max-width:860px){.nav{background:#050505;border:1px solid rgba(212,175,55,.5);box-shadow:0 28px 70px rgba(0,0,0,.7)}}
+
+      /* ---------- Siteora Agency sigma polish v11 ---------- */
+      ::selection{background:#d4af37;color:#000}
+      ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:linear-gradient(#f6d365,#b45309);border-radius:99px}
+      .btn,.card,.pkg,.photo-card,.step,details,.preview-window{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+      .btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(212,175,55,.36)}
+      .card:hover,.pkg:hover,.photo-card:hover,.step:hover{transform:translateY(-8px);border-color:#facc15;box-shadow:0 34px 80px rgba(0,0,0,.68),0 0 0 3px rgba(212,175,55,.10)}
+      .sec-head h2{position:relative;display:inline-block;padding-bottom:14px}
+      .sec-head h2:after{content:"";position:absolute;left:50%;bottom:0;width:92px;height:3px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#facc15,transparent);border-radius:99px}
+      .hero h1{letter-spacing:-.035em}
+      .brand-mark{animation:sigmaGlow 2.8s ease-in-out infinite}
+      @keyframes sigmaGlow{0%,100%{box-shadow:0 0 0 3px rgba(212,175,55,.12),0 14px 34px rgba(212,175,55,.20)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.20),0 18px 48px rgba(212,175,55,.42)}}
+      .reveal{opacity:0;transform:translateY(28px)}
+      .reveal.visible{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+      .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(250,204,21,.65);outline-offset:2px}
+      .wa-float{box-shadow:0 18px 44px rgba(22,163,74,.42)}
+      @media(max-width:640px){.hero{padding-top:54px}.hero h1{font-size:42px;line-height:1.05}.btn{width:100%;justify-content:center}.header-cta{display:none}}
     </style>
   </head>
   <body>
@@ -1499,6 +1516,12 @@
           assistantInput.focus();
         });
       })();
+    </script>
+
+    <script>
+      document.querySelectorAll('.card,.pkg,.photo-card,.step,.about-copy,details,.sec-head').forEach(function(el){el.classList.add('reveal')});
+      var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
     </script>
   </body>
 </html>
