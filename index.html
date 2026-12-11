@@ -914,6 +914,35 @@
       .hero .lead{color:#e5e7eb!important}.hero .lead strong{color:#facc15!important}
       .hero-points{color:#e5e7eb!important}
       .preview-checks{color:#facc15!important}
+
+      /* ---------- Professional designer animation v16 ---------- */
+      @keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+      @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+      @keyframes goldShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+      @keyframes shineSweep{0%{left:-80%}100%{left:130%}}
+      .hero-tag{animation:fadeUp .8s ease both}
+      .hero h1{animation:fadeUp .9s .12s ease both}
+      .hero .lead{animation:fadeUp .9s .24s ease both}
+      .hero-cta{animation:fadeUp .9s .36s ease both}
+      .hero-points{animation:fadeUp .9s .48s ease both}
+      .hero h1 .hl{background-size:220% auto;animation:goldShift 4s ease infinite}
+      .preview-window{animation:floatY 5s ease-in-out infinite}
+      .float-badge{animation:floatY 4s ease-in-out infinite}
+      .badge-off{animation-delay:.7s}.badge-wa{animation-delay:1.2s}.badge-mobile{animation-delay:1.7s}
+      .btn{position:relative;overflow:hidden}
+      .btn:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+      .btn:hover:after{animation:shineSweep .8s ease}
+      .nav a.link{position:relative}
+      .nav a.link:after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:linear-gradient(90deg,#f6d365,#b45309);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+      .nav a.link:hover:after{transform:scaleX(1)}
+      .card,.pkg{position:relative;overflow:hidden}
+      .card:after,.pkg:after{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f6d365,#b45309);transition:width .5s ease}
+      .card:hover:after,.pkg:hover:after{width:100%}
+      .card .ic{transition:transform .4s ease}
+      .card:hover .ic{transform:rotate(-8deg) scale(1.12)}
+      .brand-mark:hover{transform:rotate(-4deg) scale(1.06)}
+      .brand-mark{transition:transform .35s ease}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
     </style>
   </head>
   <body>
