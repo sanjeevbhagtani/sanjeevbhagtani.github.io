@@ -943,6 +943,23 @@
       .brand-mark:hover{transform:rotate(-4deg) scale(1.06)}
       .brand-mark{transition:transform .35s ease}
       @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+      /* ---------- Visible sigma animation v17 ---------- */
+      @keyframes heroMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+      @keyframes bigFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-24px) rotate(1deg)}}
+      @keyframes glowPulse{0%,100%{text-shadow:0 0 18px rgba(212,175,55,.25)}50%{text-shadow:0 0 42px rgba(212,175,55,.75)}}
+      @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @keyframes spinRing{to{transform:rotate(360deg)}}
+      .hero{background-size:220% 220%!important;animation:heroMove 9s ease infinite!important}
+      .hero h1{animation:fadeUp .9s .12s ease both,glowPulse 2.6s ease-in-out infinite!important}
+      .preview-window{animation:bigFloat 4.5s ease-in-out infinite!important}
+      .float-badge{animation:bigFloat 3.6s ease-in-out infinite!important}
+      .brand-mark{position:relative}
+      .brand-mark:before{content:"";position:absolute;inset:-7px;border:2px dashed rgba(212,175,55,.75);border-radius:20px;animation:spinRing 9s linear infinite;pointer-events:none}
+      .sigma-marquee{overflow:hidden;background:linear-gradient(90deg,#000,#3a2b05,#000);border-top:1px solid #d4af37;border-bottom:1px solid #d4af37;padding:14px 0;white-space:nowrap}
+      .sigma-marquee-track{display:inline-block;animation:marqueeMove 18s linear infinite;color:#facc15;font-weight:900;letter-spacing:.18em;font-size:15px}
+      .sigma-marquee-track span{margin:0 28px}
+      .reveal{opacity:1!important;transform:none!important}
     </style>
   </head>
   <body>
@@ -1075,6 +1092,7 @@
           </div>
         </div>
       </section>
+      <div class="sigma-marquee" aria-hidden="true"><div class="sigma-marquee-track"><span>SITEORA AGENCY</span><span>★</span><span>20% OFF</span><span>★</span><span>WEBSITES</span><span>★</span><span>ONLINE STORES</span><span>★</span><span>UMERKOT</span><span>★</span><span>SITEORA AGENCY</span><span>★</span><span>20% OFF</span><span>★</span><span>WEBSITES</span><span>★</span><span>ONLINE STORES</span><span>★</span><span>UMERKOT</span><span>★</span></div></div>
 
       <!-- WORK -->
       <section class="block" id="work">
