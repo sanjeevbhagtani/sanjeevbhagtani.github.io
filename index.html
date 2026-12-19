@@ -1080,6 +1080,27 @@
   ]
 }
 </script>
+
+<style id="mobile-responsive-fix">
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%;height:auto}
+*{box-sizing:border-box}
+@media(max-width:768px){
+  .hero h1{font-size:clamp(32px,9vw,44px)!important;line-height:1.08!important}
+  .hero p{font-size:16px!important}
+  .btn,.button,a.btn{width:100%!important;justify-content:center;text-align:center}
+  .grid,.cards,.services-grid,.packages-grid,.work-grid,.footer-grid,.order-grid,.stats-panel{grid-template-columns:1fr!important}
+  section{padding-left:16px!important;padding-right:16px!important}
+  .topbar-in,.header-in{flex-wrap:wrap;gap:10px}
+  input,select,textarea{width:100%!important;font-size:16px!important}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(max-width:480px){
+  .hero{padding-top:36px!important}
+  h2{font-size:28px!important}
+  .card,.package{padding:20px!important}
+}
+</style>
 </head>
   <body>
 
